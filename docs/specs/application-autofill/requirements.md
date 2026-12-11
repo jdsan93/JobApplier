@@ -1,7 +1,6 @@
 # Application autofill
 
 ## Summary
-
 Applicants using Chrome and Opera GX spend time retyping information they already know. This feature is a browser extension that fills stored facts on the current application, including built-in profile fields and user-added facts, composing or splitting name, phone, address, and date of birth to match the page, without inventing text, submitting the form, overwriting a field that already has a value, or letting websites read the stored profile. Chrome and Opera GX each keep their own local profile. The applicant decides what to send and presses Submit.
 
 ## User stories
@@ -43,10 +42,25 @@ As a job applicant, I want a basic, non-stylized menu to add facts and the quest
 #### Acceptance criteria
 
 WHEN the user opens the extension’s options page
-THE SYSTEM SHALL present a basic, non-stylized menu to add a fact and the question or questions that fact maps to
+THE SYSTEM SHALL show each stored user-added fact as an answer input in the profile form, using its saved question as the input label and its saved answer as the input value, with an adjacent Delete button
 
-WHEN the user adds a fact and the questions it maps to and saves
-THE SYSTEM SHALL store that fact and those mappings with the profile and use them on fills after that save
+WHEN the user opens the extension’s options page
+THE SYSTEM SHALL present a basic, non-stylized add-fact form with one “Question to auto-fill” input followed by one “Answer to auto-fill” input and a save button, and SHALL NOT present an “Add question” button
+
+WHEN the user enters one question and its answer and saves
+THE SYSTEM SHALL store that answer mapped to that question in the profile, add an answer input labeled with that question to the profile form, and clear both add-fact inputs
+
+WHEN the user clicks Delete beside a stored user-added fact
+THE SYSTEM SHALL immediately remove only that fact from the saved profile and the profile form
+
+WHEN the user opens the extension’s options page and a built-in or user-added text-valued profile fact is shown
+THE SYSTEM SHALL show a Copy button adjacent to that fact’s input
+
+WHEN the user clicks Copy beside a built-in or user-added text-valued profile fact
+THE SYSTEM SHALL copy the text currently visible in that fact’s input to the clipboard without changing the field
+
+WHEN the user opens the extension’s options page and a resume file input is shown
+THE SYSTEM SHALL not show a Copy button for that file input
 
 WHEN a fill runs and a field has no value and that field’s label, accessible name, or placeholder is a question the user recorded for a stored user-added fact
 THE SYSTEM SHALL write that stored value into the field as if the user had typed or selected it
@@ -153,17 +167,14 @@ THE SYSTEM SHALL fill that field from the stored middle name if that field has n
 WHEN a fill runs, the page presents four or more fields asking for the applicant’s first, middle, last, or full name, and a field’s label, after trimming and case-folding, is not exactly `first name`, `primer nombre`, `last name`, `apellido`, `middle name`, or `segundo nombre`
 THE SYSTEM SHALL not fill that field from the stored first, middle, or last name
 
-### Compose and split phone, address, and date of birth
+### Map phone fields and shape address and date-of-birth facts
 
 As a job applicant, I want those facts stored in pieces and shaped to the page, so that I do not maintain duplicate strings that can drift.
 
 #### Acceptance criteria
 
-WHEN a fill runs and the page has a single phone field that has no value and no separate country-code field
-THE SYSTEM SHALL leave that field unchanged, and SHALL NOT join the stored country code into it
-
-WHEN a fill runs and the page has a country-code field and a phone field that has no value
-THE SYSTEM SHALL fill the phone field with the stored national number
+WHEN a fill runs and the page has an empty field identified by a phone cue and a stored national number
+THE SYSTEM SHALL fill that field with the stored national number regardless of whether a separate country-code field or other fields are present, and SHALL NOT join the stored country code into it
 
 WHEN a fill runs and the page has a country-code field and/or a national-number field
 THE SYSTEM SHALL fill each of those fields that has no value from the matching stored piece

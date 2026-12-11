@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "JobApplier",
+  "version": "0.0.0",
+  "description": "Fills job application forms from a profile stored in this browser.",
+  "permissions": ["storage", "unlimitedStorage", "clipboardWrite"],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
