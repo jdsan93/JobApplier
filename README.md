@@ -53,3 +53,9 @@ These instructions cover desktop Chrome, Microsoft Edge, Opera, and Opera GX. Th
 ## Privacy and permissions
 
 JobApplier saves your profile and résumé in this browser's local extension storage. It requests access to web pages because application forms can appear on many domains. When JobApplier fills a field or attaches a file, that information becomes available to the application website. The **Copy** buttons on the options page use your clipboard.
+
+## Support JobApplier
+
+If JobApplier helped with your job search, you can [leave a one-time tip on Ko-fi](https://ko-fi.com/jdash42).
+
+**En Colombia 🇨🇴** · Abre Bre-B en tu app bancaria y pega esta llave para enviar un aporte a Davivienda: `jdsan93@hotmail.com`.
