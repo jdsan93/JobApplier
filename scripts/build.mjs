@@ -17,6 +17,6 @@ await build({
   outdir: "dist",
 });
 
-for (const file of ["manifest.json", "popup.html", "options.html"]) {
+for (const file of ["manifest.json", "popup.html", "options.html", "options.css"]) {
   cpSync(`src/${file}`, `dist/${file}`);
 }

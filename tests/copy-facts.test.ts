@@ -68,9 +68,9 @@ describe("copy profile fact values", () => {
     await vi.waitFor(() => expect(writeText).toHaveBeenLastCalledWith("unsaved custom answer"));
     expect(custom.value).toBe("unsaved custom answer");
 
-    const resumeInput = document.getElementById("resume-file") as HTMLInputElement;
-    expect(resumeInput.nextElementSibling?.matches("button[data-action='copy']")).toBe(false);
-    expect(document.getElementById("resume-saved-name")?.nextElementSibling?.matches("button[data-action='copy']")).toBe(false);
+    const resumeRow = document.getElementById("resume-file")!.closest(".field-row")!;
+    expect(resumeRow.querySelector("#resume-saved-name")).not.toBeNull();
+    expect(resumeRow.querySelector("button[data-action='copy']")).toBeNull();
 
     const manifest = JSON.parse(readFileSync(resolve("src/manifest.json"), "utf8"));
     expect(manifest.permissions).toContain("clipboardWrite");

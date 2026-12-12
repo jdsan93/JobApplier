@@ -10,6 +10,13 @@ type BuiltInField = {
   read: (profile: Profile) => string;
 };
 
+function makeFieldRow(doc: Document, ...controls: HTMLElement[]): HTMLDivElement {
+  const row = doc.createElement("div");
+  row.className = "field-row";
+  row.append(...controls);
+  return row;
+}
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function makeCopyButton(doc: Document, input: HTMLInputElement, label: string): HTMLButtonElement {
@@ -76,7 +83,7 @@ export async function renderOptions(doc: Document): Promise<void> {
     input.id = field.id;
     input.type = field.type ?? "text";
     input.value = field.read(profile);
-    return [label, " ", input, " ", makeCopyButton(doc, input, field.label), doc.createElement("br")];
+    return makeFieldRow(doc, label, input, makeCopyButton(doc, input, field.label));
   });
   const resumeLabel = doc.createElement("label");
   resumeLabel.htmlFor = "resume-file";
@@ -87,6 +94,9 @@ export async function renderOptions(doc: Document): Promise<void> {
   const resumeName = doc.createElement("span");
   resumeName.id = "resume-saved-name";
   resumeName.textContent = resume?.fileName ?? "No resume saved";
+  const resumeDetails = doc.createElement("div");
+  resumeDetails.className = "resume-details";
+  resumeDetails.append(resumeInput, resumeName);
   const save = doc.createElement("button");
   save.type = "submit";
   save.textContent = "Save";
@@ -94,14 +104,9 @@ export async function renderOptions(doc: Document): Promise<void> {
   userAddedFields.id = "user-added-fields";
   renderUserAddedFields(doc, profile.userAdded, userAddedFields);
   form.replaceChildren(
-    ...rows.flat(),
+    ...rows,
     userAddedFields,
-    resumeLabel,
-    " ",
-    resumeInput,
-    " ",
-    resumeName,
-    doc.createElement("br"),
+    makeFieldRow(doc, resumeLabel, resumeDetails),
     save,
   );
   form.onsubmit = (event) => {
@@ -118,10 +123,6 @@ export function renderUserAddedFields(
 ): void {
   container.replaceChildren(
     ...facts.map((fact) => {
-      const row = doc.createElement("div");
-      row.dataset.role = "user-added-fact";
-      row.dataset.factId = fact.id;
-
       const answerId = `user-added-answer-${fact.id}`;
       const label = doc.createElement("label");
       label.htmlFor = answerId;
@@ -144,7 +145,9 @@ export function renderUserAddedFields(
         void deleteUserAddedFact(doc, fact.id).then((remaining) => renderUserAddedFields(doc, remaining));
       };
 
-      row.append(label, " ", answer, " ", copy, " ", remove);
+      const row = makeFieldRow(doc, label, answer, copy, remove);
+      row.dataset.role = "user-added-fact";
+      row.dataset.factId = fact.id;
       return row;
     }),
   );
@@ -182,18 +185,12 @@ export function renderAddFactMenu(doc: Document): void {
     });
   };
 
-  const heading = doc.createElement("h3");
+  const heading = doc.createElement("h2");
   heading.textContent = "Add a question and answer";
   container.replaceChildren(
     heading,
-    questionLabel,
-    " ",
-    questionInput,
-    doc.createElement("br"),
-    answerLabel,
-    " ",
-    answerInput,
-    doc.createElement("br"),
+    makeFieldRow(doc, questionLabel, questionInput),
+    makeFieldRow(doc, answerLabel, answerInput),
     save,
   );
 }
